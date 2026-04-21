@@ -1,0 +1,16 @@
+stages:
+  - test
+
+unit-tests:
+  stage: test
+  image: maven:3.9.6-eclipse-temurin-17
+  script:
+    - mvn clean verify
+  artifacts:
+    when: always
+    paths:
+      - target/site/jacoco/
+    reports:
+      coverage_report:
+        coverage_format: jacoco
+        path: target/site/jacoco/jacoco.xml
